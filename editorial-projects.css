@@ -48,6 +48,24 @@
 .editorial-projects .project-screen .project-art > img { transform: none; }
 .editorial-project-copy { min-width: 0; }
 .editorial-project-copy h3 { font-size: clamp(32px, 3.2vw, 46px); }
+/* Keep the screen width consistent while alternating the desktop reading rhythm. */
+@media (min-width: 901px) {
+  .editorial-projects > article:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .editorial-projects > article:nth-child(even) > .project-screen-stage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .editorial-projects > article:nth-child(even) > .editorial-project-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+/* The old 270px inset left an unnecessary blank band above these headings. */
+@media (min-width: 761px) {
+  .editorial-learning { padding-top: 90px; }
+}
 @media (hover: hover) and (pointer: fine) {
   .editorial-projects > article:hover .project-screen,
   .project-screen:focus-within { transform: rotateY(0) rotateZ(0); }
